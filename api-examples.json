@@ -1,0 +1,219 @@
+{
+  "baseUrl": "http://localhost:5000",
+  "notes": {
+    "authHeader": "Use Authorization: Bearer <JWT_TOKEN> for all protected routes.",
+    "seedCredentials": {
+      "admin": {
+        "email": "admin@hospital.com",
+        "password": "Password@123"
+      },
+      "doctor": {
+        "email": "alice.brown@hospital.com",
+        "password": "Password@123"
+      },
+      "patient": {
+        "email": "john.patient@example.com",
+        "password": "Password@123"
+      }
+    }
+  },
+  "apis": [
+    {
+      "name": "Register Patient",
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "name": "Rahul Sharma",
+        "email": "rahul.sharma@example.com",
+        "password": "Password@123",
+        "age": 30,
+        "gender": "male"
+      }
+    },
+    {
+      "name": "Login Patient",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "john.patient@example.com",
+        "password": "Password@123"
+      }
+    },
+    {
+      "name": "Login Doctor",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "alice.brown@hospital.com",
+        "password": "Password@123"
+      }
+    },
+    {
+      "name": "Login Admin",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "email": "admin@hospital.com",
+        "password": "Password@123"
+      }
+    },
+    {
+      "name": "Patient Dashboard",
+      "method": "GET",
+      "endpoint": "/api/patient/dashboard",
+      "headers": {
+        "Authorization": "Bearer <PATIENT_TOKEN>"
+      }
+    },
+    {
+      "name": "Book Appointment",
+      "method": "POST",
+      "endpoint": "/api/patient/book-appointment",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <PATIENT_TOKEN>"
+      },
+      "body": {
+        "hospitalId": 1,
+        "specialization": "Cardiology",
+        "doctorId": 1,
+        "date": "2026-04-10",
+        "time": "10:30:00"
+      }
+    },
+    {
+      "name": "Patient Appointments",
+      "method": "GET",
+      "endpoint": "/api/patient/appointments",
+      "headers": {
+        "Authorization": "Bearer <PATIENT_TOKEN>"
+      }
+    },
+    {
+      "name": "Patient Prescriptions",
+      "method": "GET",
+      "endpoint": "/api/patient/prescriptions",
+      "headers": {
+        "Authorization": "Bearer <PATIENT_TOKEN>"
+      }
+    },
+    {
+      "name": "Patient Bills",
+      "method": "GET",
+      "endpoint": "/api/patient/bills",
+      "headers": {
+        "Authorization": "Bearer <PATIENT_TOKEN>"
+      }
+    },
+    {
+      "name": "Doctor Appointments",
+      "method": "GET",
+      "endpoint": "/api/doctor/appointments",
+      "headers": {
+        "Authorization": "Bearer <DOCTOR_TOKEN>"
+      }
+    },
+    {
+      "name": "Accept Appointment",
+      "method": "PUT",
+      "endpoint": "/api/doctor/appointment/1/status",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <DOCTOR_TOKEN>"
+      },
+      "body": {
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "Reject Appointment",
+      "method": "PUT",
+      "endpoint": "/api/doctor/appointment/1/status",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <DOCTOR_TOKEN>"
+      },
+      "body": {
+        "status": "rejected"
+      }
+    },
+    {
+      "name": "Complete Appointment",
+      "method": "PUT",
+      "endpoint": "/api/doctor/appointment/1/status",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <DOCTOR_TOKEN>"
+      },
+      "body": {
+        "status": "completed"
+      }
+    },
+    {
+      "name": "Add Prescription",
+      "method": "POST",
+      "endpoint": "/api/doctor/prescription",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer <DOCTOR_TOKEN>"
+      },
+      "body": {
+        "appointmentId": 1,
+        "medicines": "Paracetamol 500mg - twice daily for 5 days",
+        "notes": "Drink plenty of water and take rest"
+      }
+    },
+    {
+      "name": "Admin Dashboard",
+      "method": "GET",
+      "endpoint": "/api/admin/dashboard",
+      "headers": {
+        "Authorization": "Bearer <ADMIN_TOKEN>"
+      }
+    },
+    {
+      "name": "Admin Doctors",
+      "method": "GET",
+      "endpoint": "/api/admin/doctors",
+      "headers": {
+        "Authorization": "Bearer <ADMIN_TOKEN>"
+      }
+    },
+    {
+      "name": "Admin Patients",
+      "method": "GET",
+      "endpoint": "/api/admin/patients",
+      "headers": {
+        "Authorization": "Bearer <ADMIN_TOKEN>"
+      }
+    },
+    {
+      "name": "Admin Revenue",
+      "method": "GET",
+      "endpoint": "/api/admin/revenue",
+      "headers": {
+        "Authorization": "Bearer <ADMIN_TOKEN>"
+      }
+    },
+    {
+      "name": "Admin Appointments",
+      "method": "GET",
+      "endpoint": "/api/admin/appointments",
+      "headers": {
+        "Authorization": "Bearer <ADMIN_TOKEN>"
+      }
+    }
+  ]
+}
